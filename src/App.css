@@ -205,3 +205,53 @@
   border: 1px solid #16a34a;
   border-radius: 8px;
 }
+
+.product-page {
+  display: grid;
+  gap: 24px;
+  max-width: 800px;
+}
+
+.product-page__image {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.product-page__body p {
+  margin: 8px 0;
+}
+
+.site-nav__list {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.site-nav__link {
+  color: #d1d5db;
+  text-decoration: none;
+}
+
+.site-nav__link:hover {
+  color: #ffffff;
+}
+
+.site-nav__link--active {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.home__link,
+.not-found__link,
+.product-card__link {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.home__link:hover,
+.not-found__link:hover,
+.product-card__link:hover {
+  text-decoration: underline;
+}
