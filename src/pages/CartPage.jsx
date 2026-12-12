@@ -1,9 +1,16 @@
+import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
+
 function CartPage() {
   return (
-    <section className="app-main" aria-labelledby="cart-title">
-      <h2 id="cart-title">Корзина</h2>
-      <p>Корзина пока пустая. Добавьте товары из каталога.</p>
-    </section>
+    <Container maxWidth="md" sx={{ py: 4 }}>
+      <Typography variant="h4" gutterBottom>
+        Корзина
+      </Typography>
+      <Typography variant="body1">
+        Корзина пока пустая. Добавьте товары из каталога.
+      </Typography>
+    </Container>
   );
 }
 

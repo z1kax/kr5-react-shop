@@ -1,4 +1,10 @@
 import { useEffect, useState } from 'react';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import Container from '@mui/material/Container';
+import Paper from '@mui/material/Paper';
+import CircularProgress from '@mui/material/CircularProgress';
+import Alert from '@mui/material/Alert';
 import CatalogControls from '../components/CatalogControls';
 import ProductList from '../components/ProductList';
 import { getProducts } from '../api/productsApi';
@@ -65,48 +71,44 @@ function CatalogPage() {
     setAddedCount((prevCount) => prevCount + 1);
   }
 
-  if (isLoading) {
-    return (
-      <section className="app-main">
-        <p>Загрузка товаров...</p>
-      </section>
-    );
-  }
-
-  if (error) {
-    return (
-      <section className="app-main">
-        <p>Ошибка загрузки: {error}</p>
-      </section>
-    );
-  }
-
   return (
-    <main className="app-main">
-      <section className="catalog-page">
-        <div className="catalog-page__header">
-          <h2>Каталог товаров</h2>
-          <p>
-            Найдено товаров: <strong>{visibleProducts.length}</strong>
-          </p>
-          <p>
-            Добавлено товаров: <strong>{addedCount}</strong>
-          </p>
-        </div>
-        <CatalogControls
-          searchQuery={searchQuery}
-          selectedCategory={selectedCategory}
-          sortType={sortType}
-          onSearchChange={setSearchQuery}
-          onCategoryChange={setSelectedCategory}
-          onSortChange={setSortType}
-        />
-        <ProductList
-          products={visibleProducts}
-          onAddToCart={handleAddToCart}
-        />
-      </section>
-    </main>
+    <Container maxWidth="lg" sx={{ py: 4 }}>
+      <Box component="main">
+        <Typography variant="h4" gutterBottom>
+          Каталог
+        </Typography>
+        <Typography variant="body1" gutterBottom>
+          Найдено товаров: {visibleProducts.length}
+        </Typography>
+        <Typography variant="body1" sx={{ mb: 3 }}>
+          Добавлено товаров: {addedCount}
+        </Typography>
+        {isLoading ? (
+          <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
+            <CircularProgress />
+          </Box>
+        ) : error ? (
+          <Alert severity="error">Ошибка загрузки: {error}</Alert>
+        ) : (
+          <>
+            <Paper sx={{ p: 2, mb: 3 }}>
+              <CatalogControls
+                searchQuery={searchQuery}
+                selectedCategory={selectedCategory}
+                sortType={sortType}
+                onSearchChange={setSearchQuery}
+                onCategoryChange={setSelectedCategory}
+                onSortChange={setSortType}
+              />
+            </Paper>
+            <ProductList
+              products={visibleProducts}
+              onAddToCart={handleAddToCart}
+            />
+          </>
+        )}
+      </Box>
+    </Container>
   );
 }
 

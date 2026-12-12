@@ -1,36 +1,33 @@
-import { NavLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router-dom';
+import AppBar from '@mui/material/AppBar';
+import Toolbar from '@mui/material/Toolbar';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import Box from '@mui/material/Box';
 
 function Header() {
   return (
-    <header className="site-header">
-      <div className="site-header__inner">
-        <h1>KeyStore</h1>
-        <nav className="site-nav" aria-label="Основная навигация">
-          <ul className="site-nav__list">
-            <li>
-              <NavLink to="/" className={({ isActive }) => isActive ? 'site-nav__link site-nav__link--active' : 'site-nav__link'}>
-                Главная
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/catalog" className={({ isActive }) => isActive ? 'site-nav__link site-nav__link--active' : 'site-nav__link'}>
-                Каталог
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/cart" className={({ isActive }) => isActive ? 'site-nav__link site-nav__link--active' : 'site-nav__link'}>
-                Корзина
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/order" className={({ isActive }) => isActive ? 'site-nav__link site-nav__link--active' : 'site-nav__link'}>
-                Заявка
-              </NavLink>
-            </li>
-          </ul>
-        </nav>
-      </div>
-    </header>
+    <AppBar position="static">
+      <Toolbar sx={{ gap: 2 }}>
+        <Typography variant="h6" component="div" sx={{ mr: 4 }}>
+          KeyStore
+        </Typography>
+        <Box component="nav" sx={{ display: 'flex', gap: 1 }}>
+          <Button component={RouterLink} to="/" color="inherit">
+            Главная
+          </Button>
+          <Button component={RouterLink} to="/catalog" color="inherit">
+            Каталог
+          </Button>
+          <Button component={RouterLink} to="/cart" color="inherit">
+            Корзина
+          </Button>
+          <Button component={RouterLink} to="/order" color="inherit">
+            Заявка
+          </Button>
+        </Box>
+      </Toolbar>
+    </AppBar>
   );
 }
 

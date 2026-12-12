@@ -1,14 +1,24 @@
-import { Link } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router-dom';
+import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import Box from '@mui/material/Box';
 
 function HomePage() {
   return (
-    <section className="app-main" aria-labelledby="home-title">
-      <h2 id="home-title">KeyStore</h2>
-      <p>Учебный интернет-магазин клавиатур на React.</p>
-      <Link to="/catalog" className="home__link">
-        Перейти в каталог
-      </Link>
-    </section>
+    <Container maxWidth="md" sx={{ py: 6, textAlign: 'center' }}>
+      <Typography variant="h3" gutterBottom>
+        KeyStore
+      </Typography>
+      <Typography variant="h6" color="text.secondary" paragraph>
+        Учебный интернет-магазин клавиатур на React.
+      </Typography>
+      <Box sx={{ mt: 3 }}>
+        <Button component={RouterLink} to="/catalog" variant="contained" size="large">
+          Перейти в каталог
+        </Button>
+      </Box>
+    </Container>
   );
 }
 

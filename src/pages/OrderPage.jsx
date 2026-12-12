@@ -1,4 +1,10 @@
 import { useEffect, useState } from 'react';
+import Container from '@mui/material/Container';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import Paper from '@mui/material/Paper';
+import Button from '@mui/material/Button';
+import Alert from '@mui/material/Alert';
 import FormField from '../components/FormField';
 import { validateOrderForm } from '../utils/formValidation';
 
@@ -78,45 +84,49 @@ function OrderPage() {
   }
 
   return (
-    <section className="app-main order-page" aria-labelledby="order-title">
-      <h2 id="order-title">Заявка</h2>
-      <form className="order-form" onSubmit={handleSubmit} noValidate>
-        <FormField
-          id="order-name"
-          label="Имя"
-          value={formData.name}
-          error={visibleError('name')}
-          onChange={(value) => handleFieldChange('name', value)}
-          onBlur={() => handleFieldBlur('name')}
-        />
-        <FormField
-          id="order-email"
-          label="E-mail"
-          type="email"
-          value={formData.email}
-          error={visibleError('email')}
-          onChange={(value) => handleFieldChange('email', value)}
-          onBlur={() => handleFieldBlur('email')}
-        />
-        <FormField
-          id="order-phone"
-          label="Телефон"
-          type="tel"
-          value={formData.phone}
-          error={visibleError('phone')}
-          onChange={(value) => handleFieldChange('phone', value)}
-          onBlur={() => handleFieldBlur('phone')}
-        />
-        <button className="order-form__button" type="submit">
-          Отправить заявку
-        </button>
-      </form>
+    <Container maxWidth="sm" sx={{ py: 4 }}>
+      <Typography variant="h4" gutterBottom>
+        Заявка
+      </Typography>
+      <Paper component="form" onSubmit={handleSubmit} noValidate sx={{ p: 3 }}>
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <FormField
+            id="order-name"
+            label="Имя"
+            value={formData.name}
+            error={visibleError('name')}
+            onChange={(value) => handleFieldChange('name', value)}
+            onBlur={() => handleFieldBlur('name')}
+          />
+          <FormField
+            id="order-email"
+            label="E-mail"
+            type="email"
+            value={formData.email}
+            error={visibleError('email')}
+            onChange={(value) => handleFieldChange('email', value)}
+            onBlur={() => handleFieldBlur('email')}
+          />
+          <FormField
+            id="order-phone"
+            label="Телефон"
+            type="tel"
+            value={formData.phone}
+            error={visibleError('phone')}
+            onChange={(value) => handleFieldChange('phone', value)}
+            onBlur={() => handleFieldBlur('phone')}
+          />
+          <Button type="submit" variant="contained" size="large" sx={{ alignSelf: 'flex-start' }}>
+            Отправить заявку
+          </Button>
+        </Box>
+      </Paper>
       {successMessage ? (
-        <p className="order-form__success" role="status">
+        <Alert severity="success" sx={{ mt: 2 }}>
           {successMessage}
-        </p>
+        </Alert>
       ) : null}
-    </section>
+    </Container>
   );
 }
 

@@ -1,38 +1,60 @@
-import { Link } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router-dom';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import CardMedia from '@mui/material/CardMedia';
+import CardActions from '@mui/material/CardActions';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import Chip from '@mui/material/Chip';
 
 function ProductCard({ product, onAddToCart }) {
   const formattedPrice = `${product.price.toLocaleString('ru-RU')} руб.`;
   return (
-    <article className="product-card">
+    <Card sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
       {product.image && (
-        <img
-          className="product-card__image"
-          src={product.image}
+        <CardMedia
+          component="img"
+          sx={{ aspectRatio: '4 / 3', objectFit: 'cover' }}
+          image={product.image}
           alt={product.title}
         />
       )}
-      <div className="product-card__body">
-        <h3 className="product-card__title">
-          <Link to={`/catalog/${product.id}`} className="product-card__link">
-            {product.title}
-          </Link>
-        </h3>
-        <p className="product-card__description">{product.description}</p>
-        <p className="product-card__price">{formattedPrice}</p>
-        <p className="product-card__rating">Рейтинг: {product.rating}</p>
-        <p className="product-card__status">
-          {product.isAvailable ? 'В наличии' : 'Нет в наличии'}
-        </p>
-        <button
-          className="product-card__button"
-          type="button"
+      <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 1, flexGrow: 1 }}>
+        <Typography variant="h6" component="h3">
+          {product.title}
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          {product.description}
+        </Typography>
+        <Typography variant="h6" color="primary" sx={{ fontWeight: 700 }}>
+          {formattedPrice}
+        </Typography>
+        <Typography variant="body2">Рейтинг: {product.rating}</Typography>
+        <Chip
+          size="small"
+          label={product.isAvailable ? 'В наличии' : 'Нет в наличии'}
+          color={product.isAvailable ? 'success' : 'default'}
+          sx={{ alignSelf: 'flex-start' }}
+        />
+      </CardContent>
+      <CardActions>
+        <Button
+          component={RouterLink}
+          to={`/catalog/${product.id}`}
+          size="small"
+        >
+          Подробнее
+        </Button>
+        <Button
+          size="small"
+          variant="contained"
           disabled={!product.isAvailable}
           onClick={() => onAddToCart(product)}
         >
           {product.isAvailable ? 'Добавить' : 'Недоступно'}
-        </button>
-      </div>
-    </article>
+        </Button>
+      </CardActions>
+    </Card>
   );
 }
 

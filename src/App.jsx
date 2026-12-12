@@ -1,16 +1,15 @@
 import { Routes, Route } from 'react-router-dom';
-import './App.css';
-import Header from './components/Header';
 import HomePage from './pages/HomePage';
 import CatalogPage from './pages/CatalogPage';
 import ProductPage from './pages/ProductPage';
 import CartPage from './pages/CartPage';
 import OrderPage from './pages/OrderPage';
 import NotFoundPage from './pages/NotFoundPage';
+import Header from './components/Header';
 
 function App() {
   return (
-    <div className="app">
+    <>
       <Header />
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -20,7 +19,7 @@ function App() {
         <Route path="/order" element={<OrderPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
-    </div>
+    </>
   );
 }
 
