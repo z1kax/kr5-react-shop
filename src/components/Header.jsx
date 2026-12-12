@@ -5,12 +5,17 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
 import Badge from '@mui/material/Badge';
+import IconButton from '@mui/material/IconButton';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
+import Brightness4Icon from '@mui/icons-material/Brightness4';
+import Brightness7Icon from '@mui/icons-material/Brightness7';
 import { useCart } from '../context/CartContext';
+import { useTheme } from '../context/ThemeContext';
 import { countCartItems } from '../utils/cartUtils';
 
 function Header() {
   const { cartItems } = useCart();
+  const { mode, toggleTheme } = useTheme();
   const totalCount = countCartItems(cartItems);
 
   return (
@@ -30,6 +35,9 @@ function Header() {
             Заявка
           </Button>
         </Box>
+        <IconButton color="inherit" onClick={toggleTheme} aria-label="Переключить тему">
+          {mode === 'dark' ? <Brightness7Icon /> : <Brightness4Icon />}
+        </IconButton>
         <Button
           component={RouterLink}
           to="/cart"

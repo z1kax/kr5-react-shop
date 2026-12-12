@@ -1,8 +1,7 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { CartContext } from './CartContext';
 
 const CART_STORAGE_KEY = 'kr5-cart';
-
-const CartContext = createContext(null);
 
 function loadCart() {
   try {
@@ -42,7 +41,7 @@ export function CartProvider({ children }) {
     }
   }, [cartItems]);
 
-  function addToCart(product) {
+  const addToCart = useCallback((product) => {
     setCartItems((prevItems) => {
       const existingItem = prevItems.find((item) => item.id === product.id);
       if (existingItem) {
@@ -61,15 +60,15 @@ export function CartProvider({ children }) {
         }
       ];
     });
-  }
+  }, []);
 
-  function removeFromCart(productId) {
+  const removeFromCart = useCallback((productId) => {
     setCartItems((prevItems) => prevItems.filter((item) => item.id !== productId));
-  }
+  }, []);
 
-  function updateQuantity(productId, quantity) {
+  const updateQuantity = useCallback((productId, quantity) => {
     if (quantity <= 0) {
-      removeFromCart(productId);
+      setCartItems((prevItems) => prevItems.filter((item) => item.id !== productId));
       return;
     }
     setCartItems((prevItems) =>
@@ -77,30 +76,16 @@ export function CartProvider({ children }) {
         item.id === productId ? { ...item, quantity } : item
       )
     );
-  }
+  }, []);
 
-  function clearCart() {
+  const clearCart = useCallback(() => {
     setCartItems([]);
-  }
+  }, []);
 
   const value = useMemo(
-    () => ({
-      cartItems,
-      addToCart,
-      removeFromCart,
-      updateQuantity,
-      clearCart
-    }),
-    [cartItems]
+    () => ({ cartItems, addToCart, removeFromCart, updateQuantity, clearCart }),
+    [cartItems, addToCart, removeFromCart, updateQuantity, clearCart]
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
-}
-
-export function useCart() {
-  const context = useContext(CartContext);
-  if (!context) {
-    throw new Error('useCart must be used within CartProvider');
-  }
-  return context;
 }

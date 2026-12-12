@@ -15,20 +15,22 @@ function CatalogControls({
 }) {
   return (
     <Grid container spacing={2} sx={{ mb: 3 }}>
-      <Grid item xs={12} md={4}>
+      <Grid xs={12} md={4}>
         <TextField
           fullWidth
+          id="catalog-search"
           label="Поиск товара"
           placeholder="Введите название товара"
           value={searchQuery}
           onChange={(event) => onSearchChange(event.target.value)}
         />
       </Grid>
-      <Grid item xs={12} md={4}>
+      <Grid xs={12} md={4}>
         <FormControl fullWidth>
           <InputLabel id="category-label">Категория</InputLabel>
           <Select
             labelId="category-label"
+            id="category-filter"
             label="Категория"
             value={selectedCategory}
             onChange={(event) => onCategoryChange(event.target.value)}
@@ -40,11 +42,12 @@ function CatalogControls({
           </Select>
         </FormControl>
       </Grid>
-      <Grid item xs={12} md={4}>
+      <Grid xs={12} md={4}>
         <FormControl fullWidth>
           <InputLabel id="sort-label">Сортировка</InputLabel>
           <Select
             labelId="sort-label"
+            id="sort-select"
             label="Сортировка"
             value={sortType}
             onChange={(event) => onSortChange(event.target.value)}
