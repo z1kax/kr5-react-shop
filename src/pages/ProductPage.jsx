@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import Container from '@mui/material/Container';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import CircularProgress from '@mui/material/CircularProgress';
+import Skeleton from '@mui/material/Skeleton';
 import Alert from '@mui/material/Alert';
 import Chip from '@mui/material/Chip';
 import { getProductById } from '../api/productsApi';
@@ -11,34 +11,38 @@ import { getProductById } from '../api/productsApi';
 function ProductPage() {
   const { productId } = useParams();
   const [product, setProduct] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [loadedId, setLoadedId] = useState(null);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     const controller = new AbortController();
     const id = Number(productId);
-    setIsLoading(true);
-    setError(null);
     getProductById(id, controller.signal)
       .then((data) => {
         setProduct(data);
+        setError(null);
+        setLoadedId(id);
       })
       .catch((err) => {
         if (err.name !== 'AbortError') {
           setError(err.message);
+          setLoadedId(id);
         }
-      })
-      .finally(() => {
-        setIsLoading(false);
       });
     return () => controller.abort();
   }, [productId]);
 
+  const isLoading = loadedId !== Number(productId);
+
   return (
     <Container maxWidth="md" sx={{ py: 4 }}>
       {isLoading ? (
-        <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
-          <CircularProgress />
+        <Box>
+          <Skeleton variant="text" width="60%" height={40} />
+          <Skeleton variant="rectangular" height={400} sx={{ my: 3, borderRadius: 2 }} />
+          <Skeleton variant="text" width="100%" />
+          <Skeleton variant="text" width="80%" />
+          <Skeleton variant="text" width="40%" sx={{ mt: 2 }} />
         </Box>
       ) : error ? (
         <Alert severity="error">Ошибка: {error}</Alert>
@@ -55,7 +59,7 @@ function ProductPage() {
               sx={{ width: '100%', borderRadius: 2, mb: 3 }}
             />
           )}
-          <Typography variant="body1" paragraph>
+          <Typography variant="body1" sx={{ mb: 2 }}>
             {product.description}
           </Typography>
           <Typography variant="h5" color="primary" sx={{ fontWeight: 700, mb: 2 }}>
