@@ -6,13 +6,16 @@ import CssBaseline from '@mui/material/CssBaseline';
 import './index.css';
 import App from './App.jsx';
 import muiTheme from './muiTheme';
+import { CartProvider } from './context/CartContext';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <ThemeProvider theme={muiTheme}>
         <CssBaseline />
-        <App />
+        <CartProvider>
+          <App />
+        </CartProvider>
       </ThemeProvider>
     </BrowserRouter>
   </StrictMode>

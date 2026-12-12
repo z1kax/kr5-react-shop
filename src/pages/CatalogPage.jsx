@@ -9,19 +9,8 @@ import CatalogControls from '../components/CatalogControls';
 import ProductList from '../components/ProductList';
 import { getProducts } from '../api/productsApi';
 import { getPreparedProducts } from '../utils/productUtils';
-
-const ADDED_COUNT_STORAGE_KEY = 'kr5-added-count';
-
-function loadAddedCount() {
-  try {
-    const rawCount = localStorage.getItem(ADDED_COUNT_STORAGE_KEY);
-    const parsedCount = Number(rawCount);
-    return Number.isInteger(parsedCount) && parsedCount >= 0 ? parsedCount : 0;
-  } catch (error) {
-    console.warn('Не удалось прочитать счётчик добавлений:', error);
-    return 0;
-  }
-}
+import { useCart } from '../context/CartContext';
+import { countCartItems } from '../utils/cartUtils';
 
 function CatalogPage() {
   const [products, setProducts] = useState([]);
@@ -30,7 +19,7 @@ function CatalogPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [sortType, setSortType] = useState('default');
-  const [addedCount, setAddedCount] = useState(loadAddedCount);
+  const { cartItems } = useCart();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -51,25 +40,12 @@ function CatalogPage() {
     return () => controller.abort();
   }, []);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(ADDED_COUNT_STORAGE_KEY, String(addedCount));
-    } catch (error) {
-      console.warn('Не удалось сохранить счётчик добавлений:', error);
-    }
-  }, [addedCount]);
-
   const visibleProducts = getPreparedProducts(
     products,
     searchQuery,
     selectedCategory,
     sortType
   );
-
-  function handleAddToCart(product) {
-    console.log(`Товар добавлен: ${product.title}`);
-    setAddedCount((prevCount) => prevCount + 1);
-  }
 
   return (
     <Container maxWidth="lg" sx={{ py: 4 }}>
@@ -81,7 +57,7 @@ function CatalogPage() {
           Найдено товаров: {visibleProducts.length}
         </Typography>
         <Typography variant="body1" sx={{ mb: 3 }}>
-          Добавлено товаров: {addedCount}
+          В корзине позиций: {countCartItems(cartItems)}
         </Typography>
         {isLoading ? (
           <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
@@ -101,10 +77,7 @@ function CatalogPage() {
                 onSortChange={setSortType}
               />
             </Paper>
-            <ProductList
-              products={visibleProducts}
-              onAddToCart={handleAddToCart}
-            />
+            <ProductList products={visibleProducts} />
           </>
         )}
       </Box>

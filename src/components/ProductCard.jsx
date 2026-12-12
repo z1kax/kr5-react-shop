@@ -6,8 +6,10 @@ import CardActions from '@mui/material/CardActions';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
+import { useCart } from '../context/CartContext';
 
-function ProductCard({ product, onAddToCart }) {
+function ProductCard({ product }) {
+  const { addToCart } = useCart();
   const formattedPrice = `${product.price.toLocaleString('ru-RU')} руб.`;
   return (
     <Card sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
@@ -49,7 +51,7 @@ function ProductCard({ product, onAddToCart }) {
           size="small"
           variant="contained"
           disabled={!product.isAvailable}
-          onClick={() => onAddToCart(product)}
+          onClick={() => addToCart(product)}
         >
           {product.isAvailable ? 'Добавить' : 'Недоступно'}
         </Button>
