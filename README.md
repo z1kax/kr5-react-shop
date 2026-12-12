@@ -80,6 +80,23 @@
 - реализована отмена запросов через `AbortController`;
 - каталог и страница товара загружают данные асинхронно.
 
+## Практическая работа №24
+
+Тема: «React: Material UI. Компонентная библиотека, тема, стилизация».
+
+Выполнено:
+- установлены пакеты `@mui/material`, `@emotion/react`, `@emotion/styled`;
+- создана тема приложения в `src/muiTheme.js` с фирменной палитрой;
+- приложение обёрнуто в `ThemeProvider` и `CssBaseline`;
+- `Header` переведён на `AppBar`, `Toolbar`, `Typography`, `Button`;
+- `ProductCard` переведён на `Card`, `CardMedia`, `CardContent`, `CardActions`, `Chip`;
+- `CatalogControls` переведён на `TextField`, `FormControl`, `Select`, `MenuItem`, `Grid`;
+- `ProductList` переведён на `Grid`, `Typography`, `Box`;
+- `FormField` переведён на `TextField` с поддержкой `error` и `helperText`;
+- `OrderPage` переведён на `Paper`, `TextField`, `Button`, `Alert`;
+- страницы `HomePage`, `CartPage`, `NotFoundPage`, `ProductPage` переведены на MUI-компоненты;
+- удалён кастомный `App.css`, стилизация полностью через MUI.
+
 ## Структура проекта
 
 ```text
