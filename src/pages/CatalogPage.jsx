@@ -1,20 +1,41 @@
-import { useState } from 'react';
-import CatalogControls from '../components/CatalogControls';
-import ProductList from '../components/ProductList';
-import { products } from '../data/products';
-import { getPreparedProducts } from '../utils/productUtils';
+import { useEffect, useState } from "react";
+import CatalogControls from "../components/CatalogControls";
+import ProductList from "../components/ProductList";
+import { products } from "../data/products";
+import { getPreparedProducts } from "../utils/productUtils";
+
+const ADDED_COUNT_STORAGE_KEY = "kr5-added-count";
+
+function loadAddedCount() {
+  try {
+    const rawCount = localStorage.getItem(ADDED_COUNT_STORAGE_KEY);
+    const parsedCount = Number(rawCount);
+    return Number.isInteger(parsedCount) && parsedCount >= 0 ? parsedCount : 0;
+  } catch (error) {
+    console.warn("Не удалось прочитать счётчик добавлений:", error);
+    return 0;
+  }
+}
 
 function CatalogPage() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [sortType, setSortType] = useState('default');
-  const [addedCount, setAddedCount] = useState(0);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [sortType, setSortType] = useState("default");
+  const [addedCount, setAddedCount] = useState(loadAddedCount);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(ADDED_COUNT_STORAGE_KEY, String(addedCount));
+    } catch (error) {
+      console.warn("Не удалось сохранить счётчик добавлений:", error);
+    }
+  }, [addedCount]);
 
   const visibleProducts = getPreparedProducts(
     products,
     searchQuery,
     selectedCategory,
-    sortType
+    sortType,
   );
 
   function handleAddToCart(product) {
@@ -42,10 +63,7 @@ function CatalogPage() {
           onCategoryChange={setSelectedCategory}
           onSortChange={setSortType}
         />
-        <ProductList
-          products={visibleProducts}
-          onAddToCart={handleAddToCart}
-        />
+        <ProductList products={visibleProducts} onAddToCart={handleAddToCart} />
       </section>
     </main>
   );
