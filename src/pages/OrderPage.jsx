@@ -1,14 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Container from '@mui/material/Container';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Paper from '@mui/material/Paper';
 import Button from '@mui/material/Button';
 import Alert from '@mui/material/Alert';
+import CircularProgress from '@mui/material/CircularProgress';
 import FormField from '../components/FormField';
 import { validateOrderForm } from '../utils/formValidation';
 
 const DRAFT_STORAGE_KEY = 'kr5-order-draft';
+const SUBMIT_DELAY_MS = 800;
 
 const emptyFormData = {
   name: '',
@@ -42,6 +44,8 @@ function OrderPage() {
   const [touchedFields, setTouchedFields] = useState({});
   const [submitAttempted, setSubmitAttempted] = useState(false);
   const [successMessage, setSuccessMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const submitTimerRef = useRef(null);
 
   const errors = validateOrderForm(formData);
 
@@ -52,6 +56,14 @@ function OrderPage() {
       console.warn('Не удалось сохранить черновик формы:', error);
     }
   }, [formData]);
+
+  useEffect(() => {
+    return () => {
+      if (submitTimerRef.current !== null) {
+        clearTimeout(submitTimerRef.current);
+      }
+    };
+  }, []);
 
   function handleFieldChange(field, value) {
     setFormData((prevData) => ({ ...prevData, [field]: value }));
@@ -71,16 +83,25 @@ function OrderPage() {
 
   function handleSubmit(event) {
     event.preventDefault();
+    if (isSubmitting) {
+      return;
+    }
     setSubmitAttempted(true);
     if (Object.keys(errors).length > 0) {
       setSuccessMessage('');
       return;
     }
-    console.log('Учебная отправка, данные формы:', formData);
-    setSuccessMessage('Заявка прошла проверку. Это учебная отправка без сервера.');
-    setFormData(emptyFormData);
-    setTouchedFields({});
-    setSubmitAttempted(false);
+    setIsSubmitting(true);
+    setSuccessMessage('');
+    submitTimerRef.current = setTimeout(() => {
+      console.log('Учебная отправка, данные формы:', formData);
+      setSuccessMessage('Заявка отправлена. Это учебная имитация без сервера.');
+      setFormData(emptyFormData);
+      setTouchedFields({});
+      setSubmitAttempted(false);
+      setIsSubmitting(false);
+      submitTimerRef.current = null;
+    }, SUBMIT_DELAY_MS);
   }
 
   return (
@@ -116,8 +137,15 @@ function OrderPage() {
             onChange={(value) => handleFieldChange('phone', value)}
             onBlur={() => handleFieldBlur('phone')}
           />
-          <Button type="submit" variant="contained" size="large" sx={{ alignSelf: 'flex-start' }}>
-            Отправить заявку
+          <Button
+            type="submit"
+            variant="contained"
+            size="large"
+            disabled={isSubmitting}
+            startIcon={isSubmitting ? <CircularProgress size={16} color="inherit" /> : null}
+            sx={{ alignSelf: 'flex-start' }}
+          >
+            {isSubmitting ? 'Отправка...' : 'Отправить заявку'}
           </Button>
         </Box>
       </Paper>
