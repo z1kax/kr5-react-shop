@@ -1,17 +1,51 @@
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { products } from '../data/products';
+import { getProductById } from '../api/productsApi';
 
 function ProductPage() {
   const { productId } = useParams();
-  const product = products.find((item) => String(item.id) === productId);
+  const [product, setProduct] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  if (!product) {
+  useEffect(() => {
+    const controller = new AbortController();
+    const id = Number(productId);
+    setIsLoading(true);
+    setError(null);
+    getProductById(id, controller.signal)
+      .then((data) => {
+        setProduct(data);
+      })
+      .catch((err) => {
+        if (err.name !== 'AbortError') {
+          setError(err.message);
+        }
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+    return () => controller.abort();
+  }, [productId]);
+
+  if (isLoading) {
     return (
       <section className="app-main">
-        <h2>Товар не найден</h2>
-        <p>Товар с таким идентификатором отсутствует в каталоге.</p>
+        <p>Загрузка товара...</p>
       </section>
     );
+  }
+
+  if (error) {
+    return (
+      <section className="app-main">
+        <p>Ошибка: {error}</p>
+      </section>
+    );
+  }
+
+  if (!product) {
+    return null;
   }
 
   const formattedPrice = `${product.price.toLocaleString('ru-RU')} руб.`;
