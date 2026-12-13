@@ -7,6 +7,7 @@ import Skeleton from '@mui/material/Skeleton';
 import Alert from '@mui/material/Alert';
 import Chip from '@mui/material/Chip';
 import { getProductById } from '../api/productsApi';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 function ProductPage() {
   const { productId } = useParams();
@@ -54,7 +55,7 @@ function ProductPage() {
           {product.image && (
             <Box
               component="img"
-              src={product.image}
+              src={resolveAssetUrl(product.image)}
               alt={product.title}
               sx={{ width: '100%', borderRadius: 2, mb: 3 }}
             />

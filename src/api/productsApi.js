@@ -1,3 +1,5 @@
+const PRODUCTS_URL = `${import.meta.env.BASE_URL}products.json`;
+
 export async function requestJson(url, signal) {
   const response = await fetch(url, { signal });
   if (!response.ok) {
@@ -7,11 +9,11 @@ export async function requestJson(url, signal) {
 }
 
 export function getProducts(signal) {
-  return requestJson('/products.json', signal);
+  return requestJson(PRODUCTS_URL, signal);
 }
 
 export function getProductById(id, signal) {
-  return requestJson('/products.json', signal).then((products) => {
+  return requestJson(PRODUCTS_URL, signal).then((products) => {
     const product = products.find((item) => item.id === id);
     if (!product) {
       throw new Error('Товар не найден');

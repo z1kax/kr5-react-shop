@@ -9,7 +9,7 @@ import { CartProvider } from './context/CartProvider';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <ThemeProvider>
         <CssBaseline />
         <CartProvider>

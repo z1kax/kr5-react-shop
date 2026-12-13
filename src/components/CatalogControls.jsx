@@ -15,7 +15,7 @@ function CatalogControls({
 }) {
   return (
     <Grid container spacing={2} sx={{ mb: 3 }}>
-      <Grid xs={12} md={4}>
+      <Grid size={{ xs: 12, md: 4 }}>
         <TextField
           fullWidth
           id="catalog-search"
@@ -25,7 +25,7 @@ function CatalogControls({
           onChange={(event) => onSearchChange(event.target.value)}
         />
       </Grid>
-      <Grid xs={12} md={4}>
+      <Grid size={{ xs: 12, md: 4 }}>
         <FormControl fullWidth>
           <InputLabel id="category-label">Категория</InputLabel>
           <Select
@@ -42,7 +42,7 @@ function CatalogControls({
           </Select>
         </FormControl>
       </Grid>
-      <Grid xs={12} md={4}>
+      <Grid size={{ xs: 12, md: 4 }}>
         <FormControl fullWidth>
           <InputLabel id="sort-label">Сортировка</InputLabel>
           <Select
