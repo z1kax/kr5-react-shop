@@ -11,6 +11,7 @@ import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
 import { useCart } from '../context/CartContext';
 import { calculateCartTotal, countCartItems } from '../utils/cartUtils';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 function CartPage() {
   const { cartItems, removeFromCart, updateQuantity, clearCart } = useCart();
@@ -46,11 +47,11 @@ function CartPage() {
       <Paper sx={{ p: 2 }}>
         {cartItems.map((item, index) => (
           <Box key={item.id}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, py: 2 }}>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 2, py: 2 }}>
               {item.image && (
                 <Box
                   component="img"
-                  src={item.image}
+                  src={resolveAssetUrl(item.image)}
                   alt={item.title}
                   sx={{ width: 80, height: 80, objectFit: 'cover', borderRadius: 1 }}
                 />

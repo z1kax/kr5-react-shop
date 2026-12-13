@@ -7,6 +7,7 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import { useCart } from '../context/CartContext';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 function ProductCard({ product }) {
   const { addToCart } = useCart();
@@ -16,8 +17,10 @@ function ProductCard({ product }) {
       {product.image && (
         <CardMedia
           component="img"
+          loading="lazy"
+          decoding="async"
           sx={{ aspectRatio: '4 / 3', objectFit: 'cover' }}
-          image={product.image}
+          image={resolveAssetUrl(product.image)}
           alt={product.title}
         />
       )}

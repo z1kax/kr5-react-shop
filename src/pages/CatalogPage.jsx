@@ -65,7 +65,7 @@ function CatalogPage() {
             <Skeleton variant="rectangular" height={60} sx={{ mb: 3, borderRadius: 2 }} />
             <Grid container spacing={3}>
               {Array.from({ length: 6 }).map((_, index) => (
-                <Grid xs={12} sm={6} md={4} key={index}>
+                <Grid size={{ xs: 12, sm: 6, md: 4 }} key={index}>
                   <Card sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
                     <Skeleton variant="rectangular" sx={{ aspectRatio: '4 / 3' }} />
                     <CardContent>
